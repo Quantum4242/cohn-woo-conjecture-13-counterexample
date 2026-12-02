@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\title{A Counterexample to the Two-Ground-State Assertion in Cohn--Woo Conjecture 13}
+\author{}
+\date{December 2026}
+\newtheorem{theorem}{Theorem}
+\newtheorem{remark}{Remark}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Cohn and Woo conjectured that, for every completely monotonic potential,
+one of two specified ten-point configurations minimizes energy on the
+three-sphere $S^3$. We give an explicit completely monotonic mixed potential
+for which these two configurations have equal energy, while a third
+configuration---the vertices of a regular $4$-simplex together with their
+antipodes---has strictly smaller energy. All energy comparisons are exact
+rational identities. We also give an explicit six-point great-circle
+perturbation showing that the Petersen configuration is not even a local
+minimum for this potential. The result disproves the two-ground-state
+assertion of Conjecture 13; it does not determine the global minimizer among
+all ten-point configurations.
+\end{abstract}
+
+\section{Introduction}
+Let $S^3$ be the unit sphere in $\mathbb R^4$. For a ten-point configuration
+$X\subset S^3$ and a potential $f:(0,4]\to\mathbb R$, write
+\[
+ E_f(X)=\sum_{\{x,y\}\subset X} f(\|x-y\|^2),
+\]
+where the sum is over unordered pairs. Cohn and Woo's Conjecture 13 states
+that, for every completely monotonic $f$, either the Petersen code or the
+code consisting of two regular pentagons in orthogonal planes minimizes
+$E_f$ among all ten-point configurations on $S^3$; it further asserts
+sharpness of the corresponding three-point bound \cite[Conjecture 13,
+§5.3, p.~951]{CohnWoo2012}.
+
+We disprove the first assertion by one explicit potential. The distinction
+between $S^3\subset\mathbb R^4$ and the ordinary sphere $S^2\subset\mathbb
+R^3$ is essential: all configurations below lie on $S^3$.
+
+\section{The mixed potential and the two candidate energies}
+Set
+\begin{equation}\label{eq:potential}
+ f(r)=(4-r)^3+\alpha(4-r)^{17},\qquad
+ \alpha=\frac{4782969}{66081734537108}.
+\end{equation}
+Since both coefficients are positive, for every integer $n\ge0$,
+\[
+ (-1)^n f^{(n)}(r)=
+ \sum_{q\in\{3,17\},\,q\ge n}
+ c_q\frac{q!}{(q-n)!}(4-r)^{q-n}\ge0,
+ \quad 0<r\le4,
+\]
+where $c_3=1$ and $c_{17}=\alpha$. Thus $f$ is completely monotonic.
+
+For a unit-vector inner product $t$, define
+\[
+ \Phi(t)=f(2-2t)=(2+2t)^3+\alpha(2+2t)^{17}.
+\]
+For the degree-$m$ potential $(4-r)^m$, the Petersen code has energy
+\[
+ P_m=30(7/3)^m+15(2/3)^m.
+\]
+For two regular pentagons in orthogonal two-dimensional subspaces, put
+\[
+ \rho_\pm=\frac{3\pm\sqrt5}{2},\qquad
+ S_m=\rho_+^m+\rho_-^m.
+\]
+The recurrence $S_0=2$, $S_1=3$, $S_m=3S_{m-1}-S_{m-2}$ gives the energy
+\[
+ O_m=10S_m+25\,2^m.
+\]
+The coefficient in \eqref{eq:potential} is precisely
+\[
+ \alpha=\frac{O_3-P_3}{P_{17}-O_{17}}>0,
+\]
+so the two candidate configurations have equal energy. Direct exact
+arithmetic gives
+\begin{equation}\label{eq:PO}
+ E_f(P)=E_f(O)=\frac{12868329110238455}{33040867268554}.
+\end{equation}
+
+\section{A lower-energy ten-point configuration}
+In the four-dimensional sum-zero subspace of $\mathbb R^5$, let
+\[
+ v_a=\frac{\sqrt5}{2}\left(e_a-\frac15\mathbf1\right),
+ \qquad a=1,\ldots,5,
+\]
+and define the antipodal simplex configuration
+\[
+ A=\{\pm v_1,\ldots,\pm v_5\}\subset S^3.
+\]
+For $a\ne b$, $v_a\cdot v_b=-1/4$. Among the 45 unordered pairs in $A$,
+there are five pairs with inner product $-1$, twenty with inner product
+$1/4$, and twenty with inner product $-1/4$. Therefore
+\[
+ E_f(A)=5\Phi(-1)+20\Phi(1/4)+20\Phi(-1/4)
+ =\frac{105135981563924179885}{270670784663994368}.
+\]
+Combining this with \eqref{eq:PO} yields
+\begin{equation}\label{eq:gap}
+ E_f(P)-E_f(A)=E_f(O)-E_f(A)
+ =\frac{16551206302896675}{15921810862587904}>1.
+\end{equation}
+
+\begin{theorem}
+For the completely monotonic potential \eqref{eq:potential}, neither the
+Petersen code nor the orthogonal pentagon code minimizes energy among all
+ten-point configurations on $S^3$.
+\end{theorem}
+\begin{proof}
+The configuration $A$ is an admissible ten-point subset of $S^3$, and
+\eqref{eq:gap} gives $E_f(A)<E_f(P)=E_f(O)$. Hence neither $P$ nor $O$ can
+be a global minimizer.
+\end{proof}
+
+\section{An explicit instability direction for the Petersen code}
+Index the ten vertices of the Petersen code by edges $ab$ of $K_5$:
+\[
+ p_{ab}=\sqrt{\frac56}\left(e_a+e_b-\frac25\mathbf1\right),
+ \qquad 1\le a<b\le5.
+\]
+For six edges choose the following tangent vectors; all unlisted vectors
+are zero:
+\[
+\begin{array}{c|c@{\qquad}c|c}
+\toprule
+ab&u_{ab}&ab&u_{ab}\\
+\midrule
+12&(0,0,1,-1,0)&25&(0,0,-1,1,0)\\
+13&(0,-1,0,1,0)&35&(0,1,0,-1,0)\\
+14&(0,1,-1,0,0)&45&(0,-1,1,0,0)\\
+\bottomrule
+\end{array}
+\]
+Each nonzero vector has coordinate sum zero and satisfies
+$(u_{ab})_a+(u_{ab})_b=0$, so $p_{ab}\cdot u_{ab}=0$. Define
+\[
+ x_{ab}(t)=\cos(\|u_{ab}\|t)p_{ab}
+ +\frac{\sin(\|u_{ab}\|t)}{\|u_{ab}\|}u_{ab},
+\]
+with $x_{ab}(t)=p_{ab}$ when $u_{ab}=0$. This is an exact
+unit-sphere-preserving path. Differentiating the energy gives
+\[
+ E'(0)=0,\qquad
+ E''(0)=-\frac{22861859216350}{2915370641343}<0.
+\]
+The value is obtained by exact rational arithmetic after eliminating the
+common factor $\sqrt{5/6}$ in the first derivatives. The script
+\texttt{scripts/verify\_petersen\_instability.py} checks the identity
+independently. Thus the Petersen code is not a local minimum for this
+potential.
+
+\section{Local stability of the antipodal simplex and limitations}
+The exact tangent Hessian at $A$ has inertia $(24,0,6)$ in
+(positive, negative, zero) order. Its six-dimensional kernel consists of
+infinitesimal rotations. The shifted Hessian $H-3M$, with $M$ the tangent
+metric, has inertia $(24,6,0)$, so the 24 normal eigenvalues exceed $3$.
+A third-derivative estimate along product geodesics yields, for orbit distance
+$r\le1/25000$,
+\[
+ E_f(X)\ge E_f(A)+r^2.
+\]
+The exact checks are in \texttt{scripts/verify\_antipodal\_simplex.py}.
+This establishes strict local minimality modulo orthogonal transformations
+and relabeling, but not global minimality.
+
+The result here refutes the first assertion of Conjecture 13. It does not
+classify the global minimizer among all ten-point configurations on $S^3$.
+It also does not establish whether the three-point bound in the second
+assertion is sharp for the actual minimizer.
+
+\begin{thebibliography}{1}
+\bibitem{CohnWoo2012}
+H. Cohn and J. Woo, ``Three-point bounds for energy minimization,''
+\emph{Journal of the American Mathematical Society} \textbf{25} (2012),
+no.~4, 929--958. doi:\href{https://doi.org/10.1090/S0894-0347-2012-00737-1}
+{10.1090/S0894-0347-2012-00737-1}.
+\end{thebibliography}
+\end{document}
