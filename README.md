@@ -1,97 +1,65 @@
 # A counterexample to Cohn–Woo Conjecture 13
 
-**Status:** preliminary research note; exact rational certificates included.
+**Status:** explicit counterexample to the first assertion; subsequent certified bounds and finite-host analysis are recorded as a research addendum. The global minimizer on the full configuration space is not determined.
 
-This repository records an explicit counterexample to the first assertion of
-Conjecture 13 in Henry Cohn and Jeechul Woo, *Three-point bounds for energy
-minimization*, J. Amer. Math. Soc. **25** (2012), 929–958, §5.3, p. 951.
-The conjecture concerns **ten points on** \(S^3\subset\mathbb R^4\), not the
-classical Thomson problem for ten points on \(S^2\).
+This repository studies ten-point energy minimization on S³ in R⁴, not the classical Thomson problem on S².
 
 ## Main result
 
-Consider the completely monotonic potential
-
+For the completely monotonic potential
 \[
  f(r)=(4-r)^3+\alpha(4-r)^{17},\qquad
- \alpha=\frac{4782969}{66081734537108}>0.
+ \alpha=\frac{4782969}{66081734537108}>0,
 \]
-
-The coefficient is chosen so that the Petersen code and the code formed by
-two regular pentagons in orthogonal 2-planes have exactly equal energy. An
-explicit third configuration, consisting of the five vertices of a regular
-4-simplex and their five antipodes, has strictly smaller energy:
-
+the Petersen code P and the code O consisting of two regular pentagons in orthogonal planes have equal energy. The antipodal regular-simplex configuration A={±v₁,…,±v₅}, with vᵢ·vⱼ=−1/4 for i≠j, has strictly smaller energy:
 \[
  E(P)=E(O)=\frac{12868329110238455}{33040867268554},
 \]
-
 \[
  E(A)=\frac{105135981563924179885}{270670784663994368},
 \]
-
 \[
  E(P)-E(A)=\frac{16551206302896675}{15921810862587904}>1.
 \]
+Therefore neither configuration named in the first assertion of Cohn–Woo Conjecture 13 minimizes energy for every completely monotonic potential.
 
-Thus neither of the two configurations named in Conjecture 13 minimizes this
-potential among all ten-point configurations on \(S^3\). This disproves the
-conjecture's two-ground-state assertion.
-
-A second exact certificate gives a six-point great-circle perturbation of the
-Petersen code with
-
+A separate exact six-point great-circle perturbation gives E′(0)=0 and
 \[
- E'(0)=0,\qquad
- E''(0)=-\frac{22861859216350}{2915370641343}<0,
+ E′′(0)=−\frac{22861859216350}{2915370641343}<0,
 \]
+so the Petersen code is not even a local minimum for this potential. A is certified to be a strict local minimum modulo rotations and relabeling in an explicit neighborhood. This is not a global-minimality proof.
 
-so the Petersen code is not even a local minimum for this potential.
+## New research addendum (December 2026)
 
-The antipodal-simplex configuration is also certified to be a strict local
-minimum modulo orthogonal transformations and relabeling, in an explicit
-neighborhood. This is a local result, **not** a proof of global optimality.
+See [research/v2/RESEARCH.md](research/v2/RESEARCH.md). The new certified results are:
 
-## Reproduce the exact checks
+1. A continuous three-point inequality on the full sphere gives a universal lower bound 1941/5 = 388.2 for the ten-point energy.
+2. A strengthened branch shows that if any pair has inner product at least 3/5, then the energy is at least 29134/75, strictly larger than E(A). Every configuration with energy at most E(A) therefore has all pairwise inner products below 3/5.
+3. An independent level-two Boolean/Lasserre moment certificate on the finite 20-site host A∪P proves that its orbit-averaged moment solution is uniquely the indicator moments of A. This is a finite-host result only; it does not exclude points outside that host.
+4. Exact one-parameter comparisons for integer powers give thresholds k≥14 and k≥31 in two specified exponent families.
 
-Requires Python 3 only; all scripts use the standard library and exact
-`fractions.Fraction` arithmetic.
+These extensions do not complete global classification on S³. The continuous four-point optimization, sharpness of the continuous three-point bound for this potential, and exclusion of configurations outside the finite host remain unresolved.
 
-```bash
+## Reproduce the original certificates
+
+Requires Python 3 (standard library only):
+
+~~~bash
 python scripts/verify_antipodal_simplex.py
 python scripts/verify_petersen_instability.py
 python scripts/verify_two_point_lp.py
-```
+~~~
 
-The first script checks the exact energy comparison, the tangent Hessian
-inertia of the antipodal simplex, and the stated local Taylor bound. The
-second checks the six-point negative second variation. The third is
-supplementary: it gives exact certificates bounding the standard two-point
-linear-programming relaxation; it is not needed to disprove Conjecture 13.
+The first two check the exact energy/Hessian claims. The third gives supplementary exact bounds for the standard two-point LP.
 
 ## Scope and limitations
 
-- The counterexample refutes the first assertion of Conjecture 13 for one
-  explicitly specified completely monotonic potential.
-- It does **not** identify the global minimizer among all ten-point
-  configurations on \(S^3\).
-- It does **not** prove that the three-point bound in the second assertion
-  of Conjecture 13 fails; that question is not settled here.
-- No Lean formalization is included. The supplied checks are exact-arithmetic
-  Python certificates accompanied by the mathematical derivations in
-  [`proofs/PROOFS.md`](proofs/PROOFS.md) and [`paper.tex`](paper.tex).
-
-## Files
-
-- `paper.tex` — concise mathematical note; author field intentionally blank.
-- `proofs/PROOFS.md` — derivations and scope of the certificates.
-- `scripts/verify_antipodal_simplex.py` — exact energy and local-minimum checks.
-- `scripts/verify_petersen_instability.py` — exact six-point Hessian check.
-- `scripts/verify_two_point_lp.py` — optional two-point LP certificates.
+- The first (two-ground-state) assertion of Conjecture 13 is disproved by one explicit completely monotonic potential.
+- The global minimizer among all ten-point configurations on S³ is not identified.
+- No claim is made that A is globally optimal.
+- The second assertion concerning sharpness of the three-point bound is not settled.
+- No Lean formalization is included. The supplied proof architecture uses exact rational and Bernstein certificates.
 
 ## Reference
 
-H. Cohn and J. Woo, “Three-point bounds for energy minimization,” *Journal of
-the American Mathematical Society* **25** (2012), no. 4, 929–958.
-[DOI: 10.1090/S0894-0347-2012-00737-1](https://doi.org/10.1090/S0894-0347-2012-00737-1).
-See Conjecture 13, §5.3, p. 951.
+H. Cohn and J. Woo, “Three-point bounds for energy minimization,” *Journal of the American Mathematical Society* 25 (2012), no. 4, 929–958. [DOI: 10.1090/S0894-0347-2012-00737-1](https://doi.org/10.1090/S0894-0347-2012-00737-1), Conjecture 13, §5.3, p. 951.
