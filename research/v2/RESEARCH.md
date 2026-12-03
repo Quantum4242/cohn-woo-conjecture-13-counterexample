@@ -1,4 +1,6 @@
-# Research addendum v2: continuous three-point bound and finite-host certificate
+# Supplementary research record v2: continuous three-point bound and finite-host certificate
+
+**Research status: paused.** The certificates below document computations and inequalities from the supplied archive; they do not establish priority, originality, or a full solution. No claim of first disproof is made.
 
 **Snapshot:** 3 December 2026. This note records the follow-up certificates and their limitations. It does not replace the original counterexample note.
 
@@ -85,7 +87,11 @@ python v2-localization/verify_shell.py
 
 Key outputs: the original exact energy/Hessian and two-point certificates passed; the continuous three-point bounds 1941/5 and 392 passed; the finite-host certificate reported 140 orbits, 211 rows, and all reduced coefficients greater than 3/100; integer-family and localization checks passed. The continuous three-point replay requires NumPy and SymPy; the other exact verifiers use only the standard library. The optional numerical optimizer is not part of the proof certificate.
 
-## 7. What remains unresolved
+## 7. Priority and interpretation
+
+The 2026 eight-point paper (arXiv:2609.22077) explicitly treats Cohn–Woo Conjecture 14 for eight points on S². Cohn–Woo Conjecture 13 is the separate ten-point S³ statement. The published eight-point paper by itself does not prove that the exact Conjecture 13 statement was previously refuted. A reported private communication from Henry Cohn about a Conjecture 13 counterexample is not stated in the paper's public text and needs independent primary-source confirmation. Accordingly, this archive makes no priority claim and should remain paused pending that check.
+
+## 8. What remains unresolved
 
 This package does not prove:
 1. A is globally minimizing among all ten-point configurations on S³;
