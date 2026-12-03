@@ -1,4 +1,6 @@
-**ARCHIVED / NO NOVELTY CLAIM.** Version 2 of arXiv:2609.22077 states Theorem 1.4 (H. Cohn [8]), exactly the existence of a completely monotonic potential on (0,4] for which neither ten-point S³ candidate minimizes. The supplementary certificates below are retained as technical records only; they do not establish priority or global optimality.\n\n# A continuous three-point bound and a finite four-point certificate
+**ARCHIVED / NO NOVELTY CLAIM.** Version 2 of arXiv:2609.22077 states Theorem 1.4 (H. Cohn [8]), exactly the existence of a completely monotonic potential on (0,4] for which neither ten-point S³ candidate minimizes. The supplementary certificates below are retained as technical records only; they do not establish priority or global optimality.
+
+# A continuous three-point bound and a finite four-point certificate
 
 This addendum uses the fixed potential and unordered-pair convention of the repository. Write
 \[
