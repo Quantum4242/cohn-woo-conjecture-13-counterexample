@@ -71,7 +71,7 @@ The localization package contains two exact shell certificates, cap.json and unp
 
 ## 6. Replay record
 
-The supplied snapshot was replayed under Python 3. The following commands exited successfully:
+The uploaded ZIP research snapshot was replayed under Python 3 before this note was committed. The following commands exited successfully from its outputs directory. This GitHub update currently commits the research summary; the verifier source files and certificate data from the ZIP have not yet been mirrored into the repository, so these commands are replay instructions for the supplied archive, not yet commands runnable from the repository checkout:
 
 ~~~bash
 python certificate.py
