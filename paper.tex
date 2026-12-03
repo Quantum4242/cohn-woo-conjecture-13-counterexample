@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[T1]{fontenc}
 \usepackage{hyperref}
-\title{A Counterexample to the Two-Ground-State Assertion in Cohn--Woo Conjecture 13}
+\title{An Exact Rational Energy Comparison for a Previously Known Cohn--Woo Counterexample}
 \author{}
 \date{December 2026}
 \newtheorem{theorem}{Theorem}
@@ -12,17 +12,18 @@
 \maketitle
 
 \begin{abstract}
-Cohn and Woo conjectured that, for every completely monotonic potential,
-one of two specified ten-point configurations minimizes energy on the
-three-sphere $S^3$. We give an explicit completely monotonic mixed potential
-for which these two configurations have equal energy, while a third
-configuration---the vertices of a regular $4$-simplex together with their
-antipodes---has strictly smaller energy. All energy comparisons are exact
-rational identities. We also give an explicit six-point great-circle
-perturbation showing that the Petersen configuration is not even a local
-minimum for this potential. The result disproves the two-ground-state
-assertion of Conjecture 13; it does not determine the global minimizer among
-all ten-point configurations.
+This archived note records an explicit rational witness and supplementary
+certificates for the failure of the two-ground-state assertion in Cohn--Woo
+Conjecture 13. The existence of a completely monotonic potential for which
+neither the Petersen code nor the orthogonal-pentagon code minimizes among
+ten-point configurations on $S^3$ is already stated as Theorem 1.4
+(attributed to H. Cohn) in version 2 of Kryvonos, Liehr, and Taylor,
+\emph{Energy minimization for eight points on the sphere} (arXiv:2609.22077v2).
+Accordingly, this note makes no priority or novelty claim for the
+counterexample phenomenon. For one explicit mixed polynomial potential, we
+compute exact rational energies and local Hessian certificates. We do not
+identify the global minimizer, and we do not settle the sharpness assertion
+in the second part of Conjecture 13.
 \end{abstract}
 
 \section{Introduction}
@@ -38,9 +39,13 @@ $E_f$ among all ten-point configurations on $S^3$; it further asserts
 sharpness of the corresponding three-point bound \cite[Conjecture 13,
 §5.3, p.~951]{CohnWoo2012}.
 
-We disprove the first assertion by one explicit potential. The distinction
-between $S^3\subset\mathbb R^4$ and the ordinary sphere $S^2\subset\mathbb
-R^3$ is essential: all configurations below lie on $S^3$.
+The first assertion is already known to be false: Theorem 1.4 of
+arXiv:2609.22077v2, explicitly attributed to H. Cohn, states the existence
+of such a completely monotonic potential for the same ten-point problem on
+$S^3$. We record one explicit exact-rational witness and additional local
+and three-point certificates. We do not claim that this witness is new.
+The distinction between $S^3\subset\mathbb R^4$ and the ordinary sphere
+$S^2\subset\mathbb R^3$ is essential: all configurations below lie on $S^3$.
 
 \section{The mixed potential and the two candidate energies}
 Set
@@ -169,12 +174,16 @@ The exact checks are in \texttt{scripts/verify\_antipodal\_simplex.py}.
 This establishes strict local minimality modulo orthogonal transformations
 and relabeling, but not global minimality.
 
-The result here refutes the first assertion of Conjecture 13. It does not
-classify the global minimizer among all ten-point configurations on $S^3$.
+The calculations give an explicit witness to the already-known failure of
+the first assertion of Conjecture 13. They do not classify the global
+minimizer among all ten-point configurations on $S^3$.
 It also does not establish whether the three-point bound in the second
 assertion is sharp for the actual minimizer.
 
 \begin{thebibliography}{1}
+\bibitem{KLT2026}
+L. Kryvonos, L. Liehr, and M. A. Taylor, ``Energy minimization for eight
+points on the sphere,'' arXiv:2609.22077v2 (2026), Theorem 1.4 (H. Cohn [8]).
 \bibitem{CohnWoo2012}
 H. Cohn and J. Woo, ``Three-point bounds for energy minimization,''
 \emph{Journal of the American Mathematical Society} \textbf{25} (2012),
