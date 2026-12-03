@@ -1,67 +1,75 @@
-# Research archive: Cohn–Woo Conjecture 13 (paused)
+# Cohn–Woo Conjecture 13 — archived research record
 
-**Status: PAUSED — priority and originality not established.** This repository records an explicit candidate counterexample and supplementary exact certificates. It must not be presented as a first disproof or as a solution of the full minimization problem until the priority question is resolved from primary sources.
+<PRIVATE_PERSON>
 
-This repository studies ten-point energy minimization on S³ in R⁴, not the classical Thomson problem on S².
+**Status: ARCHIVED (3 December 2026).** No further attack or submission is planned from this project. The repository preserves the calculations and certificates honestly, without a first-discovery claim.
 
-## Main result
+## Why the project is archived
 
-For the completely monotonic potential
+The target was Cohn–Woo (2012), Conjecture 13: for every completely monotonic potential on (0,4], either the Petersen code or the orthogonal-pentagon code minimizes energy among ten-point configurations on S³, with the three-point bound always sharp for the minimizing code.
+
+The 2026 paper by Kryvonos, Liehr, and Taylor, *Energy minimization for eight points on the sphere* (arXiv:2609.22077), studies the neighboring but distinct Cohn–Woo Conjecture 14: eight points on S² and the square-antiprism family. Its Theorem 1.3 and Section 8 give several counterexamples to that universality conjecture. Section 1.4 explicitly credits GPT-6 Astra with the main proof ideas of Theorems 1.1–1.3 and describes the authors' work digesting the proof, simplifying numerical certificates, Lean-verifying them, and extending the all-Riesz-exponent result. Sections 2–6 and 9 document the three-point SDP, Hermite minorants, exact/interval certificates, equality recovery, and Lean verification.
+
+This is substantial prior art for the broader research pattern used here: counterexamples to universal optimality, completely monotonic potentials, deformation/energy comparisons, three-point bounds, computer-assisted certificates, and formal verification. Cohn–Woo §5.3 also explicitly reduces Conjecture 13 to mixed polynomial potentials of the form (4-r)^j + α(4-r)^k with 3≤j≤6 and k≥7; our selected (j,k)=(3,17) lies in that announced test family.
+
+**Important distinction:** the eight-point paper's public text identifies its result as a disproof of Conjecture 14, not Conjecture 13. Cohn–Woo Conjecture 13 is the ten-point S³ statement; Conjecture 14 is the eight-point S² statement. A separately reported private communication that Henry Cohn had already supplied the authors with a Conjecture 13 counterexample has not been independently documented in the public paper. This repository therefore does not assert that the eight-point paper itself proves Conjecture 13 was preempted. The project is archived because originality/priority is not established and the broader method is no longer a persuasive independent novelty claim.
+
+## What was obtained
+
+For
 \[
- f(r)=(4-r)^3+\alpha(4-r)^{17},\qquad
- \alpha=\frac{4782969}{66081734537108}>0,
+f(r)=(4-r)^3+\alpha(4-r)^{17},\qquad
+\alpha=\frac{4782969}{66081734537108}>0,
 \]
-the Petersen code P and the code O consisting of two regular pentagons in orthogonal planes have equal energy. The antipodal regular-simplex configuration A={±v₁,…,±v₅}, with vᵢ·vⱼ=−1/4 for i≠j, has strictly smaller energy:
+the Petersen code P and orthogonal-pentagon code O have equal exact energy, while the antipodal regular 4-simplex A={±v₁,…,±v₅} has lower energy:
 \[
- E(P)=E(O)=\frac{12868329110238455}{33040867268554},
+E(P)=E(O)=\frac{12868329110238455}{33040867268554},
+\quad
+E(A)=\frac{105135981563924179885}{270670784663994368},
 \]
 \[
- E(A)=\frac{105135981563924179885}{270670784663994368},
+E(P)-E(A)=\frac{16551206302896675}{15921810862587904}>1.
 \]
-\[
- E(P)-E(A)=\frac{16551206302896675}{15921810862587904}>1.
-\]
-Therefore neither configuration named in the first assertion of Cohn–Woo Conjecture 13 minimizes energy for every completely monotonic potential.
+This is an exact counterexample calculation to the two-ground-state assertion, but **no priority claim is made**.
 
-A separate exact six-point great-circle perturbation gives E′(0)=0 and
-\[
- E′′(0)=−\frac{22861859216350}{2915370641343}<0,
-\]
-so the Petersen code is not even a local minimum for this potential. A is certified to be a strict local minimum modulo rotations and relabeling in an explicit neighborhood. This is not a global-minimality proof.
+Additional certified work is recorded in [research/v2/RESEARCH.md](research/v2/RESEARCH.md) and [research/PRIOR_ART_AUDIT.md](research/PRIOR_ART_AUDIT.md):
 
-## Supplementary research certificates (December 2026)
+- Exact uniqueness of A among configurations containing a regular simplex.
+- Exact tangent-Hessian inertia (24,0,6), six rotational zero modes, and a strict local-minimum certificate modulo rotations/relabeling in orbit radius 1/25000.
+- A standard two-point LP lower bound 382.6692103 and a feasible-measure upper cap 382.6744141623 on what that LP method can prove; both are below E(A), so the two-point method cannot certify A.
+- A near-inner-product interval condition sufficient to put a configuration in the certified local neighborhood.
+- A continuous three-point certificate giving E(X)≥1941/5=388.2 for every ten-point configuration.
+- A strengthened three-point branch: if any pair has inner product at least 3/5, then E(X)≥29134/75≈388.4533>E(A). Thus any competitor with energy at most E(A) has all pairwise inner products below 3/5.
+- A level-two Boolean/Lasserre certificate on the finite 20-site host A∪P, with 140 symmetry orbits and 211 moment rows, whose unique orbit-averaged optimum is A. This is only a finite-host result.
+- Exact integer-exponent threshold checks for two specified mixing families: j=3 threshold k=14 and j=4 threshold k=31.
+- Exact shell/localization certificates.
 
-See [research/v2/RESEARCH.md](research/v2/RESEARCH.md). The new certified results are:
+## What was not proved
 
-1. A continuous three-point inequality on the full sphere gives a universal lower bound 1941/5 = 388.2 for the ten-point energy.
-2. A strengthened branch shows that if any pair has inner product at least 3/5, then the energy is at least 29134/75, strictly larger than E(A). Every configuration with energy at most E(A) therefore has all pairwise inner products below 3/5.
-3. An independent level-two Boolean/Lasserre moment certificate on the finite 20-site host A∪P proves that its orbit-averaged moment solution is uniquely the indicator moments of A. This is a finite-host result only; it does not exclude points outside that host.
-4. Exact one-parameter comparisons for integer powers give thresholds k≥14 and k≥31 in two specified exponent families.
+- A is **not** proved to be the global minimizer among all ten-point configurations on S³.
+- The continuous three-point lower bound 388.2 is below E(A)≈388.42752 and is not sharp enough to identify the global minimizer.
+- The finite-host moment certificate does not control configurations with points outside A∪P.
+- The second assertion of Conjecture 13, concerning sharpness of the three-point bound, is not settled.
+- No Lean formalization was produced for this project.
 
-These calculations document technical work, but technical work alone does not establish originality or publication-level novelty. They do not complete global classification on S³. The continuous four-point optimization, sharpness of the continuous three-point bound for this potential, and exclusion of configurations outside the finite host remain unresolved.
+## Reproducibility
 
-**Priority clarification.** The 2026 paper [Energy minimization for eight points on the sphere](https://arxiv.org/abs/2609.22077) explicitly disproves Cohn–Woo Conjecture 14, which concerns eight points on S² and square antiprisms. The original Cohn–Woo Conjecture 13 is a distinct statement about ten points on S³ and the Petersen/orthogonal-pentagon pair. The eight-point paper alone therefore does not establish that this exact ten-point statement was preempted. A separate report that Henry Cohn communicated a Conjecture 13 counterexample to the eight-point paper's authors is not documented in that paper's published text and requires a primary source. Until that is checked, this repository makes no priority claim.
+The original exact checks are in `scripts/`. The new continuous three-point and integer-family verifiers and their data are archived under `research/v2/`; shell-localization verifiers and data are under `research/v2-localization/`. The three-point verifier requires Python 3, NumPy, and SymPy; the remaining included exact verifiers use the Python standard library.
 
-## Reproduce the original certificates
-
-Requires Python 3 (standard library only):
+The supplied research ZIP was replayed on 3 December 2026. All of the following exited successfully:
 
 ~~~bash
-python scripts/verify_antipodal_simplex.py
-python scripts/verify_petersen_instability.py
-python scripts/verify_two_point_lp.py
+python certificate.py
+python two_point.py
+python v2/verify_three.py
+python v2/verify_three.py 392 0.6
+python v2/verify_families.py
+python v2-localization/verify_shell.py
 ~~~
 
-The first two check the exact energy/Hessian claims. The third gives supplementary exact bounds for the standard two-point LP.
+The finite-host verifier was also replayed successfully in the supplied ZIP using its accompanying `four_host_certificate.json`. That large certificate payload is preserved in the original supplied archive; see [research/v2/ARTIFACT_MANIFEST.md](research/v2/ARTIFACT_MANIFEST.md) for the exact publication inventory.
 
-## Scope and limitations
+## Primary references
 
-- The first (two-ground-state) assertion of Conjecture 13 is disproved by one explicit completely monotonic potential.
-- The global minimizer among all ten-point configurations on S³ is not identified.
-- No claim is made that A is globally optimal.
-- The second assertion concerning sharpness of the three-point bound is not settled.
-- No Lean formalization is included. The supplied proof architecture uses exact rational and Bernstein certificates.
-
-## Reference
-
-H. Cohn and J. Woo, “Three-point bounds for energy minimization,” *Journal of the American Mathematical Society* 25 (2012), no. 4, 929–958. [DOI: 10.1090/S0894-0347-2012-00737-1](https://doi.org/10.1090/S0894-0347-2012-00737-1), Conjecture 13, §5.3, p. 951.
+1. H. Cohn and J. Woo, “Three-point bounds for energy minimization,” *J. Amer. Math. Soc.* 25 (2012), 929–958, especially §5.3, Conjectures 13–15. [DOI](https://doi.org/10.1090/S0894-0347-2012-00737-1) · [AMS paper](https://www.ams.org/jams/2012-25-04/S0894-0347-2012-00737-1/S0894-0347-2012-00737-1.pdf).
+2. L. Kryvonos, L. Liehr, and M. A. Taylor, “Energy minimization for eight points on the sphere,” arXiv:2609.22077 (2026). [arXiv](https://arxiv.org/abs/2609.22077).
