@@ -3,61 +3,62 @@
 **Date:** 3 December 2026  
 **Decision:** archive this project; do not submit it or claim priority.
 
-## 1. The two Cohn–Woo conjectures must not be conflated
+## 1. Exact overlap: Theorem 1.4 in arXiv:2609.22077v2
 
-Cohn and Woo's 2012 paper, §5.3, states:
+The user supplied a screenshot of v2 of Kryvonos, Liehr, and Taylor, *Energy minimization for eight points on the sphere*. It displays:
 
-- **Conjecture 13:** ten points in S³. For every completely monotonic potential, either the Petersen code or the orthogonal-pentagon code minimizes energy; moreover, the three-point bounds are sharp for whichever code is optimal.
-- **Conjecture 14:** eight points in S². For every completely monotonic potential, some square antiprism minimizes energy; moreover, the three-point bounds are sharp.
+> **Theorem 1.4 (H. Cohn [8]).** There exists a completely monotonic function \(v\) on \((0,4]\) such that neither the Petersen code nor the orthogonal pentagon code minimizes \(E_v\) among all configurations of ten distinct points on \(S^3\).
 
-These are distinct statements, dimensions, point counts, and candidate families. The original paper also states Conjecture 15, a broader proposed principle about k-point sharpness.
+This is the same ten-point \(S^3\) two-ground-state assertion as the first part of Cohn–Woo Conjecture 13. It is an exact statement-level overlap, not an analogy with the eight-point square-antiprism problem. The theorem explicitly attributes the result to H. Cohn [8]. Therefore the existential counterexample result was already known to H. Cohn and acknowledged in the v2 paper. Our project cannot claim the first disproof.
 
-## 2. What the 2026 eight-point paper actually proves
+The theorem only negates the first assertion of Conjecture 13. It does not, by itself, decide the separate assertion that the three-point bounds are always sharp.
 
-Kryvonos, Liehr, and Taylor, *Energy minimization for eight points on the sphere*, arXiv:2609.22077:
+## 2. The same paper's distinct eight-point results
 
-- Section 1.1 identifies the eight-point square-antiprism universality question as Cohn–Woo **Conjecture 14**.
-- Theorems 1.1 and 1.2 prove global optimality of the square antiprism for logarithmic/Coulomb and stated Riesz ranges.
-- Theorem 1.3 disproves the universal square-antiprism assertion for completely monotonic potentials.
-- Section 8 supplies a concrete deformation of a square antiprism and several potential families giving counterexamples.
-- Section 1.4, “Usage of Large Language Models,” says the main ideas for Theorems 1.1–1.3 came from GPT-6 Astra. The authors describe their work as digesting the proof, simplifying numerical certificates, Lean-verifying the certificates, and extending the all-Riesz result in the companion repository.
-- Sections 2–6 explain the Hermite-minorant and three-point SDP strategy, rigorous certificates, and equality recovery; Section 9 describes the Lean formalization.
+The paper's principal results and its counterexample section concern Cohn–Woo Conjecture 14: eight points on \(S^2\), with square antiprisms. These results must be kept distinct from Theorem 1.4. The v2 paper's Section 1.4, “Use of large language models,” credits GPT-6 Astra with the main ideas for Theorems 1.1–1.3 and describes the authors' work on understanding and simplifying the proofs, reducing numerical certificates, Lean verification, and extending the computer-assisted Riesz result. The counterexamples in the paper's square-antiprism section are for the eight-point problem, not the ten-point Conjecture 13.
 
-This is strong prior art for the *general method and style of research*. It does not, by its publicly stated theorem, prove the ten-point S³ Conjecture 13 false.
+Thus:
+- Theorem 1.4 is the direct prior result for our ten-point target, credited to H. Cohn.
+- Theorem 1.3 and the paper's counterexample section concern the separate eight-point target.
+- The paper's SDP, Hermite-minorant, certificate, and Lean workflow is important methodological prior art, but it is not the source of our specific ten-point numerical witness.
 
-## 3. Why the present project nevertheless lacks a defensible novelty claim
+## 3. Original Cohn–Woo reduction and our chosen potential
 
-Cohn–Woo §5.3 already says it would suffice to test mixed polynomial potentials
+Cohn and Woo, §5.3, state that to prove Conjecture 13 it would suffice to check mixed potentials
 \[
-(4-r)^j+\alpha_{j,k}(4-r)^k,\qquad 3\le j\le6,\quad k\ge7,
+f(r)=(4-r)^j+\alpha_{j,k}(4-r)^k,
 \]
-with the coefficient chosen to equalize the two candidate energies. The project's selected potential has (j,k)=(3,17), exactly inside this proposed reduction. The antipodal-simplex competitor is also a highly structured, classical configuration. The main counterexample mechanism is therefore a direct attack on the specific low-dimensional test family highlighted by the original authors, rather than a new general method.
+where \(3\le j\le6\), \(k\ge7\), and \(\alpha_{j,k}>0\) is chosen to make the Petersen and orthogonal-pentagon codes have equal energy.
 
-The project adds substantial exact calculations: an explicit third configuration, local Hessian certification, continuous three-point lower bounds, a pairwise cutoff, finite-host moment certificates, exponent thresholds, and shell localization. But these calculations do not identify the global minimizer on the full configuration space and do not establish the sharpness of the three-point bound.
+Our selected potential has \((j,k)=(3,17)\) and its coefficient is chosen by precisely that equal-energy condition. It is an explicit exact witness within the test family already singled out by the original authors. We have not established whether this particular witness coincides with H. Cohn's witness in Theorem 1.4. We therefore record the exact construction but make no novelty claim for the counterexample phenomenon or for this particular witness.
 
-A reported private communication that Henry Cohn had already given the eight-point paper's authors a counterexample to Conjecture 13 is not documented in the public text inspected here. It remains an unverified priority report, not a fact asserted by this audit. If independently confirmed, it would directly settle the priority issue; absent that confirmation, we still make no first-discovery claim.
+## 4. What our project actually computed
 
-## 4. Exact scope of the archived results
-
-For the chosen potential, exact rational arithmetic establishes
+For
 \[
-E(P)=E(O)>E(A),
+f(r)=(4-r)^3+\alpha(4-r)^{17},\qquad
+\alpha=\frac{4782969}{66081734537108},
 \]
-where A is the antipodal regular 4-simplex. Thus the two named candidates cannot both retain the claimed universal-minimizer property for this potential, assuming the supplied exact calculations.
+we computed exact rational energies for the Petersen code \(P\), orthogonal-pentagon code \(O\), and the antipodal regular-simplex configuration \(A\), obtaining
+\[
+E(P)=E(O)>E(A).
+\]
+The exact values and derivation remain in paper.tex, proofs/PROOFS.md, and scripts/.
 
-The stronger follow-up certificates establish:
-- global lower bound E(X)≥1941/5;
-- if any pair has inner product ≥3/5, then E(X)≥29134/75>E(A);
-- local strict minimality of A modulo rotations/relabeling in the certified neighborhood;
-- exact uniqueness in the finite 20-site host A∪P under the stated level-two moment relaxation;
-- exact threshold statements for two restricted integer-exponent families.
+The supplementary research archive records:
+- a six-point great-circle instability direction at the Petersen code, with exact negative second variation;
+- exact tangent-Hessian inertia and a local-minimum certificate for \(A\), modulo rotations and relabeling;
+- two-point LP certificates, which do not reach \(E(A)\);
+- a continuous three-point lower bound \(1941/5=388.2\);
+- a high-inner-product exclusion: if any pair has inner product at least \(3/5\), then the energy is at least \(29134/75>E(A)\);
+- a level-two Boolean/Lasserre certificate on the finite 20-site host \(A\cup P\), with 140 symmetry orbits and 211 moment rows;
+- integer-exponent threshold checks in two restricted families;
+- exact shell/localization certificates.
 
-They do **not** establish:
-- global optimality of A on all ten-point configurations in S³;
-- sharpness of the continuous three-point bound;
-- falsity of Conjecture 13's second assertion;
-- a Lean proof.
+These are nontrivial technical calculations, but none proves that \(A\) is the global minimizer among all ten-point configurations on \(S^3\). The three-point lower bound is below \(E(A)\), and the finite-host result does not control points outside the host. No Lean formalization was completed.
 
-## 5. Disposition
+## 5. Final disposition
 
-Keep the repository as a transparent mathematical research archive. Do not describe it as a first counterexample, a solution of Conjecture 13, or a paper-ready global-minimization result. No further research is planned in this repository.
+The existential disproof of Conjecture 13's first assertion is already credited to H. Cohn in Theorem 1.4 of the v2 paper. Our explicit rational witness and auxiliary certificates are preserved as an independently reproducible research record, subject to the artifact-mirroring limitation documented in the manifest.
+
+No first-discovery claim, global-minimizer claim, or claim to have settled the second assertion of Conjecture 13 is made. The project is archived and no further research or submission is planned.
