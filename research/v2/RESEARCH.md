@@ -1,108 +1,67 @@
-# Supplementary research record v2: continuous three-point bound and finite-host certificate
+# A continuous three-point bound and a finite four-point certificate
 
-**Research status: paused.** The certificates below document computations and inequalities from the supplied archive; they do not establish priority, originality, or a full solution. No claim of first disproof is made.
-
-**Snapshot:** 3 December 2026. This note records the follow-up certificates and their limitations. It does not replace the original counterexample note.
-
-## 1. Fixed setting
-
-Use the same completely monotonic potential and unordered-pair convention:
+This addendum uses the fixed potential and unordered-pair convention of the repository. Write
 \[
 F(t)=(2+2t)^3+\alpha(2+2t)^{17},\qquad
-\alpha=\frac{4782969}{66081734537108}.
+\alpha=4782969/66081734537108.
 \]
-The candidate A is the regular 4-simplex and its antipode, with
+The candidate A is the diplo-simplex. The global minimum on the full sphere is between 388.2 and
 \[
-E(A)=\frac{105135981563924179885}{270670784663994368}
-\approx388.427519779935.
+E(A)=105135981563924179885/270670784663994368\approx388.42751978.
 \]
-The lower bound below is not a proof that A is globally optimal.
 
-## 2. Continuous three-point certificate on the full sphere
+## Three-point theorem on the full sphere
 
-For dimension four define
-\[
-R_0=1,\quad R_1=t-uv,
-\]
+For dimension four, define R_k(u,v,t) by R_0=1, R_1=t-uv, and
 \[
 (k+1)R_{k+1}=(2k+1)(t-uv)R_k-k(1-u^2)(1-v^2)R_{k-1}.
 \]
-These are homogenized Legendre kernels for directions orthogonal to an anchor. The spherical-harmonic addition formula gives a nonnegative ordered triple sum for every real polynomial p:
-\[
-\sum_{x,y,z}p(x\cdot y)p(x\cdot z)
-R_k(x\cdot y,x\cdot z,y\cdot z)\ge0.
-\]
-The certificate represents the polynomial blocks as rational sums of outer products, with Chebyshev coefficients stored as integer vectors scaled by 10⁻⁶. Repeated-index corrections are included before averaging over unordered triples.
+These are homogenized Legendre kernels on the sphere of directions orthogonal to an anchor. For any real polynomial p, the sum over x,y,z of p(x·y)p(x·z)R_k(x·y,x·z,y·z) is nonnegative. This follows from the spherical-harmonic addition formula at each anchor and a squared-norm identity. This is the rank-one form of Cohn–Woo, Theorem 5.
 
-Exact tensor-Bernstein lower bounds and de Casteljau subdivision with downward integer rounding certify, on the Gram-feasible domain,
+Each row in a block of `three_factors.json` defines p(s)=10⁻⁶Σᵢ bᵢTᵢ(s), with Tᵢ Chebyshev polynomials of the first kind. Thus every SDP block is an exact rational sum of outer products. The verifier includes cyclic averaging and all repeated-index corrections. Exact polynomial residuals are converted to tensor Bernstein coefficients; coefficient lower bounds are rounded downward to multiples of 2⁻³⁰ and subdivided by de Casteljau with downward integer rounding. No test-grid interpolation or approximate PSD decision enters the certificate.
+
+The resulting inequalities on the Gram-feasible domain are
 \[
-B(u,v,t)\ge1941/5=388.2.
+B(u,v,t)\ge1941/5=388.2,
 \]
-A strengthened branch certifies
+and
 \[
 \max(u,v,t)\ge3/5\Longrightarrow B(u,v,t)\ge392.
 \]
-Averaging over the 120 unordered triples of a ten-point configuration gives E(X)≥1941/5. If one pair has inner product at least 3/5, it occurs in eight triples, whence
+Averaging over the 120 unordered triples gives E(X)≥1941/5 for every ten-point configuration. A fixed pair occurs in eight triples, so if any pair has inner product at least 3/5,
 \[
-E(X)\ge\frac{14}{15}\frac{1941}{5}+\frac1{15}392
-=\frac{29134}{75}\approx388.4533>E(A).
+E(X)\ge(14/15)(1941/5)+(1/15)392=29134/75\approx388.4533>E(A).
 \]
-Thus every configuration with E(X)≤E(A) has all pairwise inner products strictly below 3/5.
+Hence every configuration with energy at most E(A) has all pairwise inner products strictly below 3/5. This cutoff still leaves substantial intervals and does not force the inner products into the three target neighborhoods.
 
-**Interpretation:** this is a full-sphere exclusion region, but it does not force all inner products into small neighborhoods of −1, −1/4, 1/4. Therefore it does not yet activate the earlier near-orbit classification argument.
+## Independent level-two Lasserre model on a finite host
 
-## 3. Independent level-two moment certificate on a finite 20-site host
+For the separate finite problem, take the 20-site host A∪P. The Boolean moment matrix has 211 indices (empty set, singletons, and pairs); the five-simplex-label permutation group gives 140 orbits of subsets through size four. The exact dual certificate combines Boolean marginal identities with 32 verified PSD quadratic forms and rational lower enclosures for cross inner products involving √6. In orbit coordinates, all residual coefficients on absolute-deviation variables exceed 3/100. The unique orbit-averaged optimum is the indicator moments of A. Thus, among ten-subsets of these 20 sites, equality forces A.
 
-Let the finite host be A∪P, the ten antipodal-simplex sites and ten Petersen sites. Allow all subsets of this host, including pairs above the continuous cutoff. The Boolean moment matrix has 211 indices (empty set, singletons, pairs). Simultaneous permutation of the five simplex labels gives 140 orbits of subsets of size at most four.
+**Limitation:** this finite-host result gives no exclusion for configurations containing points outside A∪P. It is not a full-sphere uniqueness theorem.
 
-The exact dual certificate combines Boolean marginal identities, 32 verified positive-semidefinite quadratic forms, and rational lower enclosures for cross inner products involving √6. In orbit coordinates every coefficient of the absolute-deviation variables exceeds 3/100. Hence the finite-host relaxation has a unique orbit-averaged optimal moment vector: the indicator moments of A. In particular, among ten-subsets of these 20 sites, equality forces A.
+## Mixing interval and integer exponents
 
-**Critical limitation:** the host is finite and fixed. This certificate says nothing by itself about configurations containing points outside A∪P. It is not a full-sphere uniqueness theorem.
+Let P_k,O_k,A_k be the degree-k energies. Exact recurrence calculations give, for j=3 and k=17, the open interval
+\[
+0<\alpha<39182082048/440048186754261085
+\]
+on which A has lower energy than both P and O. At the equal-energy coefficient, the exact integer-family checks give thresholds:
+- j=3: k≥14;
+- j=4: k≥31.
 
-## 4. Integer-exponent families
+These are statements only for the two specified exponent families, not a classification of all completely monotonic potentials.
 
-For the degree-k component (4−r)^k, exact recurrence calculations compare the energies of A, P and O. In the two specified mixing families based on j=3 and j=4, the checked thresholds are:
-- j=3: the strict comparison holds exactly for integer k≥14;
-- j=4: the strict comparison holds exactly for integer k≥31.
+## Replay
 
-These are statements about those explicit exponent families, not a classification of all completely monotonic potentials.
-
-## 5. Localization shell checks
-
-The localization package contains two exact shell certificates, cap.json and unpaired.json, with a standard-library verifier. The replay reports terminal box counts 154, 1124, 28 and 197 across the certified branches. These checks support the polynomial inequalities on their stated domains; they do not close the global-classification gap.
-
-## 6. Replay record
-
-The uploaded ZIP research snapshot was replayed under Python 3 before this note was committed. The following commands exited successfully from its outputs directory. This GitHub update currently commits the research summary; the verifier source files and certificate data from the ZIP have not yet been mirrored into the repository, so these commands are replay instructions for the supplied archive, not yet commands runnable from the repository checkout:
-
+From the research/v2 directory:
 ~~~bash
-python certificate.py
-python two_point.py
-python v2/verify_three.py
-python v2/verify_three.py 392 0.6
-python v2/verify_four_host.py
-python v2/verify_families.py
-python v2-localization/verify_shell.py
+python verify_three.py
+python verify_three.py 392 0.6
+python verify_families.py
 ~~~
+The continuous verifier requires NumPy and SymPy. The finite-host verifier additionally requires `four_host_certificate.json`, retained in the original supplied ZIP. Shell certificates are in `research/v2-localization/` and use NumPy and SymPy.
 
-Key outputs: the original exact energy/Hessian and two-point certificates passed; the continuous three-point bounds 1941/5 and 392 passed; the finite-host certificate reported 140 orbits, 211 rows, and all reduced coefficients greater than 3/100; integer-family and localization checks passed. The continuous three-point replay requires NumPy and SymPy; the other exact verifiers use only the standard library. The optional numerical optimizer is not part of the proof certificate.
+## What remains open in this project
 
-## 7. Priority and interpretation
-
-The 2026 eight-point paper (arXiv:2609.22077) explicitly treats Cohn–Woo Conjecture 14 for eight points on S². Cohn–Woo Conjecture 13 is the separate ten-point S³ statement. The published eight-point paper by itself does not prove that the exact Conjecture 13 statement was previously refuted. A reported private communication from Henry Cohn about a Conjecture 13 counterexample is not stated in the paper's public text and needs independent primary-source confirmation. Accordingly, this archive makes no priority claim and should remain paused pending that check.
-
-## 8. What remains unresolved
-
-This package does not prove:
-1. A is globally minimizing among all ten-point configurations on S³;
-2. every competitor with energy at most E(A) has all inner products near −1, −1/4, 1/4;
-3. the continuous three-point bound is sharp for this potential;
-4. the continuous four-point optimization is solved;
-5. the second assertion of Cohn–Woo Conjecture 13 is false.
-
-The strongest justified description is: **an exact counterexample to the first assertion of Conjecture 13, supplemented by a certified continuous three-point lower bound, a full-sphere pairwise cutoff, and a unique finite-host moment certificate.**
-
-## References
-
-- H. Cohn and J. Woo, “Three-point bounds for energy minimization,” *J. Amer. Math. Soc.* 25 (2012), 929–958, especially Theorem 5 and §5.3. [DOI](https://doi.org/10.1090/S0894-0347-2012-00737-1).
-- N. M. Leijenhorst, doctoral thesis, §§8.2–8.6, for the union-moment/Lasserre framework used as background for the finite-host relaxation.
+The continuous four-point optimum, sharpness of the continuous three-point bound for this potential, and exclusion of all configurations outside the finite host remain undecided. The global minimizer on the full ten-point configuration space has not been identified.
